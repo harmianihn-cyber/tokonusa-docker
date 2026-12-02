@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tokonusa-web
+  namespace: tokonusa
+spec:
+  selector:
+    matchLabels: { app: tokonusa-web }
+  template:
+    metadata:
+      labels: { app: tokonusa-web }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/REPLACE_OWNER/tokonusa-web:1.0.0
+          ports: [{containerPort: 3000}]
+          envFrom:
+            - configMapRef: {name: tokonusa-config}
+            - secretRef: {name: tokonusa-secrets}
+          env:
+            - name: DB_USER
+              valueFrom: {secretKeyRef: {name: tokonusa-secrets, key: DB_USER}}
+            - name: DB_PASSWORD
+              valueFrom: {secretKeyRef: {name: tokonusa-secrets, key: DB_PASSWORD}}
+            - name: REDIS_PASSWORD
+              valueFrom: {secretKeyRef: {name: tokonusa-secrets, key: REDIS_PASSWORD}}
+          resources:
+            requests: {cpu: "250m", memory: "256Mi"}
+            limits: {cpu: "1000m", memory: "768Mi"}
+          readinessProbe:
+            httpGet: {path: /health, port: 3000}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 3000}
+            initialDelaySeconds: 15
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tokonusa-web
+  namespace: tokonusa
+spec:
+  selector: {app: tokonusa-web}
+  ports: [{name: http, port: 80, targetPort: 3000}]
+  type: ClusterIP

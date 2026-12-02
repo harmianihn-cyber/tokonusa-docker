@@ -1,0 +1,9 @@
+{
+  "name": "tokonusa-notification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Redis queue worker for the TokoNusa Docker case study",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "5.1.0", "ioredis": "5.8.1" }
+}

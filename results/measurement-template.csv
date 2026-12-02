@@ -1,0 +1,10 @@
+metric,value,unit,environment,notes
+image_size_baseline,,MB,local Docker Desktop,hasil docker image inspect
+image_size_optimized,,MB,local Docker Desktop,hasil docker image inspect
+build_baseline_no_cache,,seconds,local Docker Desktop,hasil measure.ps1
+build_optimized_no_cache,,seconds,local Docker Desktop,hasil measure.ps1
+build_optimized_with_cache,,seconds,local Docker Desktop,hasil measure.ps1
+compose_start_to_healthy,,seconds,local Docker Desktop,ukur sampai health web healthy
+vm_startup_reference,,minutes,reference,sertakan sumber dan spesifikasi VM
+trivy_high_count,,count,local Docker Desktop,hasil Trivy aktual
+trivy_critical_count,,count,local Docker Desktop,hasil Trivy aktual

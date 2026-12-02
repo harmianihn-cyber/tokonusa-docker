@@ -1,0 +1,393 @@
+﻿<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokoNusa | Marketplace UMKM Sulawesi</title>
+  <style>
+    :root {
+      --navy: #10243a;
+      --blue: #1456a0;
+      --sky: #eaf3fc;
+      --teal: #087f8c;
+      --ink: #1f2937;
+      --muted: #64748b;
+      --line: #dbe5ef;
+      --white: #fff;
+      --gold: #f1b84b
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+      color: var(--ink);
+      background: #f5f8fc
+    }
+
+    header {
+      background: linear-gradient(115deg, #10243a, #1456a0);
+      color: white;
+      padding: 22px max(22px, calc((100% - 1120px)/2));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 24px;
+      letter-spacing: .2px
+    }
+
+    .brand span {
+      color: #83d8e1
+    }
+
+    .tag {
+      font-size: 12px;
+      color: #d6e7f8;
+      margin-top: 4px
+    }
+
+    .hero {
+      max-width: 1120px;
+      margin: 30px auto 22px;
+      padding: 30px;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #e6f1fb, #e8f7f7);
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.15;
+      margin: 0 0 10px;
+      color: var(--navy)
+    }
+
+    .hero p {
+      margin: 0;
+      color: #52657b;
+      max-width: 610px;
+      line-height: 1.6
+    }
+
+    .hero .pill {
+      background: white;
+      border: 1px solid #d5e6f3;
+      border-radius: 999px;
+      padding: 10px 14px;
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap
+    }
+
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 0 20px 50px
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin: 26px 0 14px;
+      gap: 12px
+    }
+
+    .section-head h2 {
+      margin: 0;
+      color: var(--navy);
+      font-size: 22px
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1.5fr .9fr;
+      gap: 18px
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 13px
+    }
+
+    .product,
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 8px 24px rgba(20, 50, 80, .04)
+    }
+
+    .product .icon {
+      width: 42px;
+      height: 42px;
+      background: var(--sky);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 12px
+    }
+
+    .product h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      color: var(--navy)
+    }
+
+    .product .category {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .product .price {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 12px 0 4px;
+      color: var(--teal)
+    }
+
+    .stock {
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 700;
+      color: #42566e;
+      display: block;
+      margin: 13px 0 6px
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #cbd8e5;
+      border-radius: 10px;
+      font: inherit;
+      background: #fff
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 16px
+    }
+
+    button:hover {
+      background: #0f427d
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed
+    }
+
+    .message {
+      margin-top: 12px;
+      padding: 11px;
+      border-radius: 10px;
+      font-size: 13px;
+      display: none
+    }
+
+    .message.ok {
+      display: block;
+      background: #e8f8ef;
+      color: #166534
+    }
+
+    .message.err {
+      display: block;
+      background: #fff0f0;
+      color: #991b1b
+    }
+
+    .orders {
+      margin-top: 20px
+    }
+
+    .orders table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px
+    }
+
+    .orders th,
+    .orders td {
+      text-align: left;
+      padding: 10px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .orders th {
+      color: #52657b;
+      background: #f8fbfe
+    }
+
+    .status {
+      font-size: 11px;
+      background: #eaf3fc;
+      color: #1456a0;
+      border-radius: 99px;
+      padding: 4px 8px;
+      white-space: nowrap
+    }
+
+    .foot {
+      color: #8190a2;
+      text-align: center;
+      font-size: 12px;
+      padding: 24px
+    }
+
+    @media(max-width:760px) {
+      header {
+        padding: 18px 20px
+      }
+
+      .hero {
+        margin: 18px 14px;
+        padding: 22px;
+        display: block
+      }
+
+      .hero .pill {
+        display: inline-block;
+        margin-top: 15px
+      }
+
+      .layout {
+        grid-template-columns: 1fr
+      }
+
+      .products {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .section-head {
+        display: block
+      }
+    }
+
+    @media(max-width:430px) {
+      .products {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div>
+      <div class="brand">Toko<span>Nusa</span></div>
+      <div class="tag">Marketplace produk unggulan UMKM Sulawesi</div>
+    </div>
+    <div>Demo Container &amp; Docker</div>
+  </header>
+  <section class="hero">
+    <div>
+      <h1>Produk lokal, kualitas nusantara.</h1>
+      <p>Jelajahi produk UMKM Sulawesi. Buat pesanan uji coba dan lihat bagaimana layanan web, database, serta
+        notifikasi bekerja sebagai container terpisah.</p>
+    </div>
+    <div class="pill">â— Sistem demo aktif</div>
+  </section>
+  <main>
+    <div class="section-head">
+      <div>
+        <h2>Katalog pilihan</h2>
+        <p>Data produk dibaca dari PostgreSQL.</p>
+      </div>
+    </div>
+    <div class="layout">
+      <section>
+        <div id="products" class="products">
+          <div class="product">Memuat katalog...</div>
+        </div>
+      </section>
+      <aside class="panel">
+        <h2 style="margin:0;color:#10243a;font-size:19px">Buat pesanan</h2>
+        <p style="margin:6px 0 0;color:#64748b;font-size:13px">Pesanan disimpan di PostgreSQL, lalu event notifikasi
+          dikirim ke antrean Redis.</p>
+        <form id="orderForm"><label for="customerName">Nama pembeli</label><input id="customerName" name="customerName"
+            maxlength="120" required placeholder="Nama pembeli">
+          <label for="productId">Produk</label><select id="productId" name="productId" required></select>
+          <label for="quantity">Jumlah</label><input id="quantity" name="quantity" type="number" min="1" max="20"
+            value="1" required>
+          <button id="submitBtn" type="submit">Buat pesanan</button>
+        </form>
+        <div id="message" class="message" role="status"></div>
+      </aside>
+    </div>
+    <section class="panel orders">
+      <div class="section-head" style="margin:0 0 12px">
+        <div>
+          <h2>Pesanan terbaru</h2>
+          <p>Menampilkan maksimal 20 pesanan terakhir.</p>
+        </div><span class="status">Live data</span>
+      </div>
+      <div style="overflow:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Pembeli</th>
+              <th>Produk</th>
+              <th>Jumlah</th>
+              <th>Total</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="orders">
+            <tr>
+              <td colspan="6">Memuat...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <div class="foot">TokoNusa - Prototipe pembelajaran Cloud Computing. Tidak memproses pembayaran sungguhan.</div>
+  <script>
+    const rupiah = n => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(Number(n));
+    let products = [];
+    async function loadProducts() { const r = await fetch('/api/products'); if (!r.ok) throw new Error('Gagal memuat katalog'); products = await r.json(); const icons = ['💻', '🖱️', '⌨️', '🎧', '🖥️']; document.getElementById('products').innerHTML = products.map((p, i) => `<article class="product"><div class="icon">${icons[i % icons.length]}</div><h3>${escapeHtml(p.name)}</h3><div class="category">${escapeHtml(p.category)}</div><div class="price">${rupiah(p.price)}</div><div class="stock">Stok tersedia: ${p.stock}</div></article>`).join(''); document.getElementById('productId').innerHTML = products.map(p => `<option value="${p.id}">${escapeHtml(p.name)} - ${rupiah(p.price)}</option>`).join(''); }
+    async function loadOrders() { const r = await fetch('/api/orders'); const rows = await r.json(); document.getElementById('orders').innerHTML = rows.length ? rows.map(o => `<tr><td>#${o.id}</td><td>${escapeHtml(o.customer_name)}</td><td>${escapeHtml(o.product_name)}</td><td>${o.quantity}</td><td>${rupiah(o.total_price)}</td><td><span class="status">${escapeHtml(o.status)}</span></td></tr>`).join('') : '<tr><td colspan="6">Belum ada pesanan.</td></tr>'; }
+    function escapeHtml(v) { return String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    document.getElementById('orderForm').addEventListener('submit', async e => { e.preventDefault(); const btn = document.getElementById('submitBtn'), msg = document.getElementById('message'); btn.disabled = true; msg.className = 'message'; try { const payload = { customerName: document.getElementById('customerName').value, productId: Number(document.getElementById('productId').value), quantity: Number(document.getElementById('quantity').value) }; const r = await fetch('/api/orders', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) }); const data = await r.json(); if (!r.ok) throw new Error(data.error || 'Gagal membuat pesanan'); msg.textContent = `${data.message} Nomor pesanan: #${data.orderId}`; msg.className = 'message ok'; e.target.reset(); await loadProducts(); await loadOrders(); } catch (err) { msg.textContent = err.message; msg.className = 'message err'; } finally { btn.disabled = false; } });
+    (async () => { try { await loadProducts(); await loadOrders(); } catch (e) { document.getElementById('products').textContent = e.message; } })();
+  </script>
+</body>
+
+</html>

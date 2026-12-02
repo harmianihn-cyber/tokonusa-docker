@@ -1,0 +1,1 @@
+Folder ini untuk menyimpan bukti pengujian aktual. Jalankan `scripts/measure.ps1` untuk membuat `measurement.csv` dan `scripts/scan.ps1` untuk menyimpan hasil scan Trivy. Jangan mengisi angka tanpa menjalankan pengujian. Tambahkan screenshot terminal, hasil browser, dan log worker sebagai lampiran laporan.

@@ -1,0 +1,11 @@
+# Baseline pembanding akademik: single-stage dan image Node non-Alpine yang lebih besar.
+# Bukan konfigurasi produksi yang direkomendasikan.
+FROM node:24.20.0
+ENV NODE_ENV=production
+WORKDIR /app
+COPY package.json ./
+RUN npm install --omit=dev --no-audit --no-fund
+COPY . .
+USER node
+EXPOSE 3000
+CMD ["node", "server.js"]

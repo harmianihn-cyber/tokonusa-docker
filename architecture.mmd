@@ -1,0 +1,13 @@
+flowchart TD
+  U[Pengguna / Browser] -->|HTTPS| GW[Ingress / API Gateway]
+  GW --> WEB[Web Application
+Modular Monolith - Node.js]
+  WEB --> DB[(PostgreSQL
+Managed DB + Backup)]
+  WEB -->|LPUSH event| Q[(Redis Queue)]
+  Q -->|BRPOP| NOTIF[Notification Worker
+Container terpisah]
+  NOTIF --> EXT[Email / WhatsApp Provider
+Integrasi produksi]
+  SEC[Secret Manager + IAM] -. kredensial .-> WEB
+  SEC -. kredensial .-> NOTIF

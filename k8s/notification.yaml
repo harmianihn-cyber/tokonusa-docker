@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tokonusa-notification
+  namespace: tokonusa
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: tokonusa-notification}
+  template:
+    metadata:
+      labels: {app: tokonusa-notification}
+    spec:
+      containers:
+        - name: worker
+          image: ghcr.io/REPLACE_OWNER/tokonusa-notification:1.0.0
+          ports: [{containerPort: 4000}]
+          env:
+            - name: PORT
+              value: "4000"
+            - name: REDIS_HOST
+              valueFrom: {configMapKeyRef: {name: tokonusa-config, key: REDIS_HOST}}
+            - name: REDIS_PORT
+              valueFrom: {configMapKeyRef: {name: tokonusa-config, key: REDIS_PORT}}
+            - name: QUEUE_NAME
+              valueFrom: {configMapKeyRef: {name: tokonusa-config, key: QUEUE_NAME}}
+            - name: REDIS_PASSWORD
+              valueFrom: {secretKeyRef: {name: tokonusa-secrets, key: REDIS_PASSWORD}}
+          resources:
+            requests: {cpu: "100m", memory: "128Mi"}
+            limits: {cpu: "500m", memory: "512Mi"}
+          readinessProbe:
+            httpGet: {path: /health, port: 4000}
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          securityContext:
+            allowPrivilegeEscalation: false
+            runAsNonRoot: true
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
